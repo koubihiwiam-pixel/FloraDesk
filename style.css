@@ -364,7 +364,7 @@ main {
     color: #333;
 }
 
-.cartes {
+#cartes {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
