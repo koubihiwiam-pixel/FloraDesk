@@ -10,12 +10,12 @@ async function getData() {
     }
 }
 function afficherData(data) {
-    if (!data.plants) {
+    if (!data || data.length === 0) {
         cartes.textContent = "Aucune plante trouvé !";
         return;
-    }   
+    }
     cartes.innerHTML = "";
-    data.plants.forEach(function (element) {
+    data.forEach(function (element) {
         cartes.innerHTML += `<div class="carte">
                     <img src="${element.image}" alt="${element.name}">
                     <div class="carte-body">
@@ -26,17 +26,33 @@ function afficherData(data) {
                                 stock</span></div>
                         <div class="prix-ligne">
                             <div class="prix">${element.price} DH</div>
-                            <div class="actions"><button class="btn-update"><i
-                                        class="fa-solid fa-pen"></i></button><button class="btn-delete"><i
-                                        class="fa-solid fa-trash-can"></i></button></div>
+                            <div class="actions">
+                            <button class="btn-update" data-id="${element.id}"><i class="fa-solid fa-pen"></i></button>
+                            <button class="btn-delete" data-id="${element.id}"><i class="fa-solid fa-trash-can"></i></button></div>
                         </div>
                     </div>
                 </div>`
     });
-
+    supprimerPlante();
 }
+let data = [];
 async function display() {
-    const data = await getData();
+    const result = await getData();
+    data = result.plants;
     afficherData(data);
+}
+function supprimerPlante() {
+    const btnDelete = document.querySelectorAll('.btn-delete');
+    btnDelete.forEach((btn) => {
+        btn.addEventListener('click', function (e) {
+            if (confirm("vous voulez vraiment supprimer ?")) {
+                let idCart = e.currentTarget.dataset.id;
+                data = data.filter(function (carte) {
+                    return carte.id != idCart;
+                });
+                afficherData(data);
+            }
+        })
+    })
 }
 display();
