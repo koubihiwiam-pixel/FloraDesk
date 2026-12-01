@@ -132,7 +132,6 @@ main {
 
 .introduction {
     background-image: url(image/Captureintro1Copie.PNG);
-    background-color: #4f946b;
     border-radius: 10px;
     width: 96%;
     height: 300px;
@@ -143,6 +142,11 @@ main {
         width: 50%;
         padding: 30px;
         color: #234B36;
+        h3{
+            font-size: 15px;
+            margin-bottom: 40px;
+            font-weight: 600;
+        }
 
         a {
             text-decoration: none;
