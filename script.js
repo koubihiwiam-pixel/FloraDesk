@@ -1,3 +1,4 @@
+
 const cartes = document.getElementById("cartes");
 
 async function getData() {
@@ -37,9 +38,17 @@ function afficherData(data) {
 }
 let data = [];
 async function display() {
-    const result = await getData();
-    data = result.plants;
+    const savedData = localStorage.getItem("plants");
+    if (savedData !== null) {
+        data = JSON.parse(savedData);
+    } else {
+        const result = await getData();
+        data = result.plants;
+
+        localStorage.setItem("plants", JSON.stringify(data));
+    }
     afficherData(data);
+    calculeKPI();
 }
 function supprimerPlante() {
     const btnDelete = document.querySelectorAll('.btn-delete');
@@ -50,9 +59,25 @@ function supprimerPlante() {
                 data = data.filter(function (carte) {
                     return carte.id != idCart;
                 });
+                localStorage.setItem("plants", JSON.stringify(data));
                 afficherData(data);
             }
         })
     })
 }
+function calculeKPI(){
+    const references = document.getElementById('références');
+    const stockTotal = document.getElementById('stock-total');
+    const totalInventaire = document.getElementById('total-inventaire');
+    let ref = data.filter((plant)=> plant.quantity != 0);
+    references.textContent = ref.length;
+
+    let total = data.reduce((acc,plant)=> acc + plant.quantity ,0)
+    stockTotal.textContent = total;
+
+    let prix = data.reduce((acc,plant)=> acc + (plant.price*plant.quantity),0);
+    
+    totalInventaire.textContent = `${prix} DH`;
+}
+
 display();
