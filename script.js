@@ -17,8 +17,8 @@ function afficherData(data) {
     }
     cartes.innerHTML = "";
     data.forEach(function (element) {
-        let stockCritique ="";
-        if(element.quantity <= 5){
+        let stockCritique = "";
+        if (element.quantity <= 5) {
             stockCritique = `<span class="stock-critique">Stock critique</span>`
         }
         cartes.innerHTML += `<div class="carte">
@@ -56,6 +56,28 @@ async function display() {
     afficherData(data);
     calculeKPI();
 }
+
+function getCategory() {
+    const categorieFiltre = document.getElementById('categorie-filtre');
+    const categorieDialog = document.getElementById('categorie-dialog');
+    let option;
+    let categorie = [];
+    categorieFiltre.innerHTML = `<option value="">All categories</option>`;
+    categorieDialog.innerHTML = `<option value="">All categories</option>`;
+    data.forEach((plant) => {
+        if (!categorie.includes(plant.category)) {
+            categorie.push(plant.category);
+            option = document.createElement('option');
+            option.textContent = plant.category;
+            categorieFiltre.appendChild(option);
+
+            option = document.createElement('option');
+            option.textContent = plant.category;
+            categorieDialog.appendChild(option);
+        }
+    })
+}
+
 function supprimerPlante() {
     const btnDelete = document.querySelectorAll('.btn-delete');
     btnDelete.forEach((btn) => {
@@ -71,19 +93,20 @@ function supprimerPlante() {
         })
     })
 }
-function calculeKPI(){
+function calculeKPI() {
     const references = document.getElementById('références');
     const stockTotal = document.getElementById('stock-total');
     const totalInventaire = document.getElementById('total-inventaire');
-    let ref = data.filter((plant)=> plant.quantity != 0);
+    let ref = data.filter((plant) => plant.quantity != 0);
     references.textContent = ref.length;
 
-    let total = data.reduce((acc,plant)=> acc + plant.quantity ,0)
+    let total = data.reduce((acc, plant) => acc + plant.quantity, 0)
     stockTotal.textContent = total;
 
-    let prix = data.reduce((acc,plant)=> acc + (plant.price*plant.quantity),0);
-    
+    let prix = data.reduce((acc, plant) => acc + (plant.price * plant.quantity), 0);
+
     totalInventaire.textContent = `${prix} DH`;
 }
 
 display();
+getCategory()
