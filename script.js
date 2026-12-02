@@ -63,7 +63,6 @@ function getCategory() {
     let option;
     let categorie = [];
     categorieFiltre.innerHTML = `<option value="">All categories</option>`;
-    categorieDialog.innerHTML = `<option value="">All categories</option>`;
     data.forEach((plant) => {
         if (!categorie.includes(plant.category)) {
             categorie.push(plant.category);
@@ -74,6 +73,32 @@ function getCategory() {
             option = document.createElement('option');
             option.textContent = plant.category;
             categorieDialog.appendChild(option);
+        }
+    })
+}
+
+function getExposition() {
+    const exposition = document.getElementById('exposition');
+    let expoTab = [];
+    data.forEach((p) => {
+        if (!expoTab.includes(p.exposition)) {
+            expoTab.push(p.exposition);
+            let option = document.createElement('option');
+            option.textContent = p.exposition;
+            exposition.appendChild(option);
+        }
+    })
+}
+
+function getWatering() {
+    const irrigation = document.getElementById('irrigation');
+    let watrTab = [];
+    data.forEach((i) => {
+        if (!watrTab.includes(i.watering)) {
+            watrTab.push(i.watering);
+            let option = document.createElement('option');
+            option.textContent = i.watering;
+            irrigation.appendChild(option);
         }
     })
 }
@@ -109,4 +134,6 @@ function calculeKPI() {
 }
 
 display();
-getCategory()
+getCategory();
+getExposition();
+getWatering();
