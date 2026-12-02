@@ -17,8 +17,14 @@ function afficherData(data) {
     }
     cartes.innerHTML = "";
     data.forEach(function (element) {
+        let stockCritique ="";
+        if(element.quantity <= 5){
+            stockCritique = `<span class="stock-critique">Stock critique</span>`
+        }
         cartes.innerHTML += `<div class="carte">
-                    <img src="${element.image}" alt="${element.name}">
+                    <div class="image">
+                    ${stockCritique}
+                    <img src="${element.image}" alt="${element.name}"></div>
                     <div class="carte-body">
                         <span class="category">${element.category}</span>
                         <h3>${element.name}</h3>
