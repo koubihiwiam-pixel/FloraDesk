@@ -18,7 +18,6 @@
             <a href="#dashboard" class="select"><i class="fa-solid fa-grip"></i>Tableau de bord</a>
             <a href="#inventaire"><i class="fa-brands fa-pagelines"></i>Inventaire</a>
             <a href="#meteo"><i class="fa-solid fa-cloud-sun-rain"></i>Météo</a>
-            <a href="#"><i class="fa-solid fa-sliders"></i>Paramètres</a>
         </nav>
     </aside>
     <main>
@@ -27,21 +26,29 @@
                 <h2>Tableau de bord</h2>
                 <small style="padding: 25px;">Mon escpace / Tableau de bord</small>
             </div>
-            <button id="menu-bar"><i class="fa-solid fa-bars"></i></button>
         </header>
+        <nav class="nav-mobile">
+            <a href="#dashboard" class="select">
+                <i class="fa-solid fa-house"></i>
+            </a>
+            <a href="#inventaire">
+                <i class="fa-solid fa-leaf"></i>
+            </a>
+            <a href="#meteo">
+                <i class="fa-solid fa-cloud-sun-rain"></i>
+            </a>
+        </nav>
         <article class="hero">
             <h2>Votre pépinière, en un coup d'œil</h2>
             <h3>Bonjour, bienvenue sur FloraDesk </h3>
             <h4>Gérez votre pépinière intelligemment.</h4>
         </article>
         <article class="introduction">
-            <div>
                 <h2>Faites grandir vos plantes.
                     Nous veillons sur le reste.
                 </h2>
                 <h3>Un inventaire bien organisé, pour une pépinière qui s'épanouit.</h3>
                 <a href="#inventaire">Explorer mon inventaire <i class="fa-solid fa-arrow-right-long"></i></a>
-            </div>
         </article>
         <article class="KPI">
             <div>
@@ -278,7 +285,11 @@
                     </div>
                     <div class="ligne">
                         <label>Prix unitaire (DH) *</label>
+<<<<<<< Updated upstream
                         <input type="number" value="0">
+=======
+                        <input type="number" min="0" placeholder="0.00" id="price">
+>>>>>>> Stashed changes
                     </div>
                 </div>
                 <div class="row">
@@ -309,4 +320,9 @@
         </footer>
     </main>
 </body>
+<<<<<<< Updated upstream
+=======
+<script src="script.js"></script>
+
+>>>>>>> Stashed changes
 </html>
