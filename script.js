@@ -1,5 +1,4 @@
-<<<<<<< Updated upstream
-=======
+
 
 const cartes = document.getElementById("cartes");
 const btnSave = document.querySelector('.btn-save')
@@ -191,4 +190,3 @@ display();
 getCategory();
 getExposition();
 getWatering();
->>>>>>> Stashed changes
