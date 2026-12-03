@@ -120,6 +120,7 @@ function supprimerPlante() {
         })
     })
 }
+
 function calculeKPI() {
     const references = document.getElementById('références');
     const stockTotal = document.getElementById('stock-total');
@@ -144,7 +145,7 @@ function addPlant() {
     const url = document.getElementById('url');
     const irrigation = document.getElementById('irrigation');
 
-    const regexNom = /^[a-zA-Z]{3,}$/;
+    const regexNom = /^[a-zA-Z ]{3,}$/;
     const regexScientifique = /^[a-zA-Z ]{3,}$/;
     const regexQuantite = /^[1-9][0-9]*$/;
     const regexPrix = /^[0-9]+(\.[0-9]{1,2})?$/;
@@ -174,7 +175,13 @@ function addPlant() {
 
     data.push(newPlant);
     localStorage.setItem('plants', JSON.stringify(data));
-    alert('ajouté avec succes');
+    Swal.fire({
+        position: "top",
+        icon: "success",
+        title: "ajouté avec succes",
+        showConfirmButton: false,
+        timer: 1500
+    });
     afficherData(data);
     calculeKPI();
     nom.value = "";
@@ -184,6 +191,19 @@ function addPlant() {
     url.value = "";
     document.getElementById('ajouterPlante').close()
 }
+
+function filtres() {
+    let recherche = document.getElementById("search").value.toLowerCase();
+    let categorie = document.getElementById("categorie-filtre").value;
+    let tri = document.getElementById("tri").value;
+
+    let resultat = data.filter(plante => {
+        return plante.name.toLowerCase().includes(recherche) || plante.scientificName.toLowerCase().includes(recherche);
+    });
+    afficherData(resultat);
+
+}
+document.getElementById("search").addEventListener("input", filtres);
 
 btnSave.addEventListener('click', addPlant);
 display();
