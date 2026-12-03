@@ -122,7 +122,7 @@
                 <button onclick="document.getElementById('ajouterPlante').showModal()">+ Ajouter une plante</button>
             </div>
             <div class="filtres">
-                <input type="text" placeholder="Rechercher une plante...">
+                <input type="search" placeholder="Rechercher une plante...">
                 <select id="categorie-filtre">
                     <!-- <option>Toutes les catégories</option>
                     <option>Succulente</option>
@@ -156,21 +156,6 @@
                     </div>
                 </div>
                 <div class="carte">
-                    <img src="https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2" alt="Grenadier">
-                    <div class="carte-body">
-                        <span class="category">Succulente</span>
-                        <h3>Grenadier</h3>
-                        <p>Aloe barbadensis</p>
-                        <div class="exposition"><span><i class="fa-regular fa-sun"></i> Soleil</span><span>55 en
-                                stock</span></div>
-                        <div class="prix-ligne">
-                            <div class="prix">14 DH</div>
-                            <div class="actions"><button class="btn-update"><i
-                                        class="fa-solid fa-pen"></i></button><button class="btn-delete"><i
-                                        class="fa-solid fa-trash-can"></i></button></div>
-                        </div>
-                    </div>
-                </div>
                 <div class="carte">
                     <img src="https://images.unsplash.com/photo-1509423350716-97f9360b4e09?w=600&q=80" alt="Grenadier">
                     <div class="carte-body">
@@ -186,55 +171,7 @@
                                         class="fa-solid fa-trash-can"></i></button></div>
                         </div>
                     </div>
-                </div>
-                <div class="carte">
-                    <img src="https://images.unsplash.com/photo-1598512752271-33f913a5af13" alt="Grenadier">
-                    <div class="carte-body">
-                        <span class="category">Succulente</span>
-                        <h3>Grenadier</h3>
-                        <p>Aloe barbadensis</p>
-                        <div class="exposition"><span><i class="fa-regular fa-sun"></i> Soleil</span><span>55 en
-                                stock</span></div>
-                        <div class="prix-ligne">
-                            <div class="prix">14 DH</div>
-                            <div class="actions"><button class="btn-update"><i
-                                        class="fa-solid fa-pen"></i></button><button class="btn-delete"><i
-                                        class="fa-solid fa-trash-can"></i></button></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="carte">
-                    <img src="https://images.unsplash.com/photo-1591857177580-dc82b9ac4e1e" alt="Grenadier">
-                    <div class="carte-body">
-                        <span class="category">Succulente</span>
-                        <h3>Grenadier</h3>
-                        <p>Aloe barbadensis</p>
-                        <div class="exposition"><span><i class="fa-regular fa-sun"></i> Soleil</span><span>55 en
-                                stock</span></div>
-                        <div class="prix-ligne">
-                            <div class="prix">14 DH</div>
-                            <div class="actions"><button class="btn-update"><i
-                                        class="fa-solid fa-pen"></i></button><button class="btn-delete"><i
-                                        class="fa-solid fa-trash-can"></i></button></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="carte">
-                    <img src="https://images.unsplash.com/photo-1587049352846-4a222e784d38" alt="Grenadier">
-                    <div class="carte-body">
-                        <span class="category">Succulente</span>
-                        <h3>Grenadier</h3>
-                        <p>Aloe barbadensis</p>
-                        <div class="exposition"><span><i class="fa-regular fa-sun"></i> Soleil</span><span>55 en
-                                stock</span></div>
-                        <div class="prix-ligne">
-                            <div class="prix">14 DH</div>
-                            <div class="actions"><button class="btn-update"><i
-                                        class="fa-solid fa-pen"></i></button><button class="btn-delete"><i
-                                        class="fa-solid fa-trash-can"></i></button></div>
-                        </div>
-                    </div>
-                </div> -->
+                </div>-->
             </div>
         </section>
         <dialog id="ajouterPlante">
@@ -246,11 +183,11 @@
                 <div class="row">
                     <div class="ligne">
                         <label>Nom commun *</label>
-                        <input type="text">
+                        <input type="text" id="nom">
                     </div>
                     <div class="ligne">
                         <label>Nom scientifique *</label>
-                        <input type="text">
+                        <input type="text" id="nom-scientifique">
                     </div>
                 </div>
                 <div class="row">
@@ -270,17 +207,17 @@
                 <div class="row">
                     <div class="ligne">
                         <label>Quantité en stock *</label>
-                        <input type="number" value="0">
+                        <input type="number" min="0" placeholder="0" id="quantite">
                     </div>
                     <div class="ligne">
                         <label>Prix unitaire (DH) *</label>
-                        <input type="number" value="0">
+                        <input type="number" min="0"  placeholder="0.00" id="price">
                     </div>
                 </div>
                 <div class="row">
                     <div class="ligne" style="margin-bottom:20px">
                         <label>Image URL (facultatif)</label>
-                        <input type="text" placeholder="https://...">
+                        <input type="text" placeholder="https://..." id="url">
                     </div>
                     <div class="ligne">
                         <label>Irrigation *</label>
@@ -293,7 +230,7 @@
                 <div class="dialog-footer">
                     <button type="button" class="btn-annuler"
                         onclick="document.getElementById('ajouterPlante').close()">Annuler</button>
-                    <button type="submit" class="btn-save">Enregistrer la plante</button>
+                    <button type="submit" class="btn-save" >Enregistrer la plante</button>
                 </div>
             </form>
         </dialog>

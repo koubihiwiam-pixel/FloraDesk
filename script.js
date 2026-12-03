@@ -1,5 +1,6 @@
 
 const cartes = document.getElementById("cartes");
+const btnSave = document.querySelector('.btn-save')
 
 async function getData() {
     try {
@@ -122,7 +123,7 @@ function calculeKPI() {
     const references = document.getElementById('références');
     const stockTotal = document.getElementById('stock-total');
     const totalInventaire = document.getElementById('total-inventaire');
-    let ref = data.filter((plant) => plant.quantity != 0);
+    let ref = data.filter((plant) => plant.quantity > 0);
     references.textContent = ref.length;
 
     let total = data.reduce((acc, plant) => acc + plant.quantity, 0)
@@ -132,7 +133,58 @@ function calculeKPI() {
 
     totalInventaire.textContent = `${prix} DH`;
 }
+function addPlant() {
+    const nom = document.getElementById('nom');
+    const nomScientifique = document.getElementById('nom-scientifique');
+    const categorie = document.getElementById('categorie-dialog');
+    const exposition = document.getElementById('exposition');
+    const quantite = document.getElementById('quantite');
+    const price = document.getElementById('price');
+    const url = document.getElementById('url');
+    const irrigation = document.getElementById('irrigation');
 
+    const regexNom = /^[a-zA-Z]{3,}$/;
+    const regexScientifique = /^[a-zA-Z ]{3,}$/;
+    const regexQuantite = /^[1-9][0-9]*$/;
+    const regexPrix = /^[0-9]+(\.[0-9]{1,2})?$/;
+    const regexUrl = /^https?:\/\/.+\.(jpg|jpeg|png|webp)$/i;
+    if (
+        !regexNom.test(nom.value.trim()) ||
+        !regexScientifique.test(nomScientifique.value.trim()) ||
+        !regexQuantite.test(quantite.value.trim()) ||
+        !regexPrix.test(price.value.trim()) ||
+        !regexUrl.test(url.value.trim())
+    ) {
+        alert("Veuillez vérifier les informations saisies.");
+        return;
+    }
+
+    let newPlant = {
+        id: Date.now(),
+        name: nom.value.trim(),
+        scientificName: nomScientifique.value.trim(),
+        category: categorie.value,
+        exposition: exposition.value,
+        quantity: Number(quantite.value.trim()),
+        price: Number(price.value.trim()),
+        image: url.value.trim(),
+        irrigation: irrigation.value
+    };
+
+    data.push(newPlant);
+    localStorage.setItem('plants', JSON.stringify(data));
+    alert('ajouté avec succes');
+    afficherData(data);
+    calculeKPI();
+    nom.value = "";
+    nomScientifique.value = "";
+    quantite.value = "";
+    price.value = "";
+    url.value = "";
+    document.getElementById('ajouterPlante').close()
+}
+
+btnSave.addEventListener('click', addPlant);
 display();
 getCategory();
 getExposition();
