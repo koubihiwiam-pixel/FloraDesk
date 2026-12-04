@@ -127,7 +127,7 @@
                     <h3>Gestion de l'inventaire</h3>
                     <p>Consultez et gérez toutes vos plantes.</p>
                 </div>
-                <button onclick="document.getElementById('ajouterPlante').showModal()">+ Ajouter une plante</button>
+                <button id="add">+ Ajouter une plante</button>
             </div>
             <div class="filtres">
                 <input id="search" type="search" placeholder="Rechercher une plante...">
@@ -236,6 +236,7 @@
                     <button type="button" class="btn-annuler"
                         onclick="document.getElementById('ajouterPlante').close()">Annuler</button>
                     <button type="submit" class="btn-save" >Enregistrer la plante</button>
+                    <button type="button" class="btn-modify">Modifier</button>
                 </div>
             </form>
         </dialog>
