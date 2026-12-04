@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
         integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
     <title>FloraDesk - Dashboard</title>
@@ -129,20 +130,17 @@
                 <button onclick="document.getElementById('ajouterPlante').showModal()">+ Ajouter une plante</button>
             </div>
             <div class="filtres">
-                <input type="search" placeholder="Rechercher une plante...">
+                <input id="search" type="search" placeholder="Rechercher une plante...">
                 <select id="categorie-filtre">
-                    <!-- <option>Toutes les catégories</option>
-                    <option>Succulente</option>
-                    <option>Plante d'intérieur</option>
-                    <option>Aromatique</option> -->
+                    <!-- <option>Toutes les catégories</option> -->
                 </select>
-                <select>
-                    <option>Plus récentes</option>
-                    <option>Nom A-Z</option>
-                    <option>Nom Z-A</option>
-                    <option>Prix croissant</option>
-                    <option>Prix décroissant</option>
-                    <option>Quantité en stock</option>
+                <select id="tri">
+                    <option value="recent">Plus récentes</option>
+                    <option value="az">Nom A-Z</option>
+                    <option value="za">Nom Z-A</option>
+                    <option value="prix-croissant">Prix croissant</option>
+                    <option value="prix-desc">Prix décroissant</option>
+                    <option value="stock">Quantité en stock</option>
                 </select>
             </div>
             <div id="cartes">

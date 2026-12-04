@@ -120,6 +120,7 @@ function supprimerPlante() {
         })
     })
 }
+
 function calculeKPI() {
     const references = document.getElementById('références');
     const stockTotal = document.getElementById('stock-total');
@@ -144,11 +145,11 @@ function addPlant() {
     const url = document.getElementById('url');
     const irrigation = document.getElementById('irrigation');
 
-    const regexNom = /^[a-zA-Z]{3,}$/;
+    const regexNom = /^[a-zA-Z ]{3,}$/;
     const regexScientifique = /^[a-zA-Z ]{3,}$/;
-    const regexQuantite = /^[1-9][0-9]*$/;
+    const regexQuantite = /^\d+$/;
     const regexPrix = /^[0-9]+(\.[0-9]{1,2})?$/;
-    const regexUrl = /^https?:\/\/.+\.(jpg|jpeg|png|webp)$/i;
+    const regexUrl = /^https?:\/\/.+$/;
     if (
         !regexNom.test(nom.value.trim()) ||
         !regexScientifique.test(nomScientifique.value.trim()) ||
@@ -174,7 +175,13 @@ function addPlant() {
 
     data.push(newPlant);
     localStorage.setItem('plants', JSON.stringify(data));
-    alert('ajouté avec succes');
+    Swal.fire({
+        position: "top",
+        icon: "success",
+        title: "ajouté avec succes",
+        showConfirmButton: false,
+        timer: 1500
+    });
     afficherData(data);
     calculeKPI();
     nom.value = "";
@@ -185,6 +192,38 @@ function addPlant() {
     document.getElementById('ajouterPlante').close()
 }
 
+function filtres() {
+    let recherche = document.getElementById("search");
+    let categorie = document.getElementById("categorie-filtre");
+    let tri = document.getElementById("tri");
+
+    let resultat = data.filter(plante => {
+        let searchFiltre = plante.name.toLowerCase().includes(recherche.value.toLowerCase()) || plante.scientificName.toLowerCase().includes(recherche.value.toLowerCase());
+        let CategorieFiltre = categorie.value === "" || plante.category === categorie.value;
+        return searchFiltre && CategorieFiltre;
+    });
+    if (tri.value == "az") {
+        resultat.sort((a, b) => a.name.localeCompare(b.name))
+    }
+    else if(tri.value == "za"){
+        resultat.sort((a, b) => b.name.localeCompare(a.name))
+    }
+    else if(tri.value == "prix-croissant"){
+        resultat.sort((a,b) => a.price - b.price)
+    }
+    else if(tri.value == "prix-desc"){
+        resultat.sort((a,b) => b.price - a.price)
+    }
+    else if(tri.value == "stock"){
+        resultat.sort((a,b)=> a.quantity - b.quantity);
+    }
+    afficherData(resultat);
+
+
+}
+document.getElementById("search").addEventListener("input", filtres);
+document.getElementById("categorie-filtre").addEventListener("change", filtres);
+document.getElementById("tri").addEventListener("change", filtres);
 btnSave.addEventListener('click', addPlant);
 display();
 getCategory();
