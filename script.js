@@ -1,7 +1,7 @@
 
 
 const cartes = document.getElementById("cartes");
-const btnSave = document.querySelector('.btn-save')
+const btnSave = document.querySelector('.btn-save');
 const nom = document.getElementById('nom');
 const nomScientifique = document.getElementById('nom-scientifique');
 const categorieForm = document.getElementById('categorie-dialog');
@@ -116,8 +116,8 @@ function getWatering() {
 
 function addPlant() {
 
-    const regexNom = /^[a-zA-Z ]{3,}$/;
-    const regexScientifique = /^[a-zA-Z ]{3,}$/;
+    const regexNom = /^[A-Za-zÀ-ÿ\s'-]{3,}$/;
+    const regexScientifique = /^[A-Za-zÀ-ÿ\s'-]{3,}$/;
     const regexQuantite = /^\d+$/;
     const regexPrix = /^[0-9]+(\.[0-9]{1,2})?$/;
     const regexUrl = /^https?:\/\/.+$/;
@@ -182,6 +182,12 @@ function modifierPlant() {
     const dialog = document.querySelector('#ajouterPlante');
     const btnModify = document.querySelector('.btn-modify');
     let update;
+    const regexNom = /^[A-Za-zÀ-ÿ\s'-]{3,}$/;
+    const regexScientifique = /^[A-Za-zÀ-ÿ\s'-]{3,}$/;
+    const regexQuantite = /^\d+$/;
+    const regexPrix = /^[0-9]+(\.[0-9]{1,2})?$/;
+    const regexUrl = /^https?:\/\/.+$/;
+
 
     cartes.addEventListener('click', function (e) {
         let btn = e.target.closest('.btn-update');
@@ -201,13 +207,23 @@ function modifierPlant() {
         irrigation.value = update.watering;
     });
     btnModify.addEventListener('click', function () {
-        update.name = nom.value;
-        update.scientificName = nomScientifique.value;
+        if (
+            !regexNom.test(nom.value.trim()) ||
+            !regexScientifique.test(nomScientifique.value.trim()) ||
+            !regexQuantite.test(quantite.value.trim()) ||
+            !regexPrix.test(price.value.trim()) ||
+            !regexUrl.test(url.value.trim())
+        ) {
+            alert("Veuillez vérifier les informations saisies.");
+            return;
+        }
+        update.name = nom.value.trim();
+        update.scientificName = nomScientifique.value.trim();
         update.category = categorieForm.value;
         update.exposition = exposition.value;
-        update.quantity = Number(quantite.value);
-        update.price = Number(price.value);
-        update.image = url.value;
+        update.quantity = Number(quantite.value.trim());
+        update.price = Number(price.value.trim());
+        update.image = url.value.trim();
         update.watering = irrigation.value;
 
         localStorage.setItem("plants", JSON.stringify(data));
