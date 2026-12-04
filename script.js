@@ -195,21 +195,35 @@ function addPlant() {
 function filtres() {
     let recherche = document.getElementById("search");
     let categorie = document.getElementById("categorie-filtre");
-    let tri = document.getElementById("tri").value;
+    let tri = document.getElementById("tri");
 
     let resultat = data.filter(plante => {
         let searchFiltre = plante.name.toLowerCase().includes(recherche.value.toLowerCase()) || plante.scientificName.toLowerCase().includes(recherche.value.toLowerCase());
-        let CategorieFiltre = categorie.value === "" || plante.category === categorie.value ;
+        let CategorieFiltre = categorie.value === "" || plante.category === categorie.value;
         return searchFiltre && CategorieFiltre;
     });
-  
-
+    if (tri.value == "az") {
+        resultat.sort((a, b) => a.name.localeCompare(b.name))
+    }
+    else if(tri.value == "za"){
+        resultat.sort((a, b) => b.name.localeCompare(a.name))
+    }
+    else if(tri.value == "prix-croissant"){
+        resultat.sort((a,b) => a.price - b.price)
+    }
+    else if(tri.value == "prix-desc"){
+        resultat.sort((a,b) => b.price - a.price)
+    }
+    else if(tri.value == "stock"){
+        resultat.sort((a,b)=> a.quantity - b.quantity);
+    }
     afficherData(resultat);
-    
+
 
 }
 document.getElementById("search").addEventListener("input", filtres);
 document.getElementById("categorie-filtre").addEventListener("change", filtres);
+document.getElementById("tri").addEventListener("change", filtres);
 btnSave.addEventListener('click', addPlant);
 display();
 getCategory();
