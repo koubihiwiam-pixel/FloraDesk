@@ -2,6 +2,9 @@
 
 const cartes = document.getElementById("cartes");
 const btnSave = document.querySelector('.btn-save');
+const btnModify = document.querySelector('.btn-modify');
+const dialog = document.querySelector('#ajouterPlante');
+const btnAdd = document.getElementById('add');
 const nom = document.getElementById('nom');
 const nomScientifique = document.getElementById('nom-scientifique');
 const categorieForm = document.getElementById('categorie-dialog');
@@ -115,7 +118,6 @@ function getWatering() {
 }
 
 function addPlant() {
-
     const regexNom = /^[A-Za-zÀ-ÿ\s'-]{3,}$/;
     const regexScientifique = /^[A-Za-zÀ-ÿ\s'-]{3,}$/;
     const regexQuantite = /^\d+$/;
@@ -160,7 +162,7 @@ function addPlant() {
     quantite.value = "";
     price.value = "";
     url.value = "";
-    document.getElementById('ajouterPlante').close()
+    dialog.close();
 }
 function supprimerPlante() {
     const btnDelete = document.querySelectorAll('.btn-delete');
@@ -179,8 +181,8 @@ function supprimerPlante() {
 }
 
 function modifierPlant() {
-    const dialog = document.querySelector('#ajouterPlante');
-    const btnModify = document.querySelector('.btn-modify');
+   
+    
     let update;
     const regexNom = /^[A-Za-zÀ-ÿ\s'-]{3,}$/;
     const regexScientifique = /^[A-Za-zÀ-ÿ\s'-]{3,}$/;
@@ -197,6 +199,8 @@ function modifierPlant() {
         update = data.find((plant) => plant.id == idCart);
 
         dialog.showModal();
+        btnSave.style.display = 'none';
+        btnModify.style.display ='block'
         nom.value = update.name;
         nomScientifique.value = update.scientificName;
         categorieForm.value = update.category;
@@ -278,6 +282,13 @@ function filtres() {
 
 
 }
+
+btnAdd.addEventListener('click', function() {
+   dialog.showModal();
+    btnSave.style.display = 'block';
+    btnModify.style.display = 'none';
+    
+})
 document.getElementById("search").addEventListener("input", filtres);
 document.getElementById("categorie-filtre").addEventListener("change", filtres);
 document.getElementById("tri").addEventListener("change", filtres);

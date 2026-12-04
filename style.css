@@ -513,7 +513,7 @@ dialog {
     cursor: pointer;
 }
 
-.btn-save {
+.btn-save ,.btn-modify{
     background-color: #1e4d2e;
     color: white;
     border: none;
