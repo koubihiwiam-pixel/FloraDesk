@@ -147,9 +147,9 @@ function addPlant() {
 
     const regexNom = /^[a-zA-Z ]{3,}$/;
     const regexScientifique = /^[a-zA-Z ]{3,}$/;
-    const regexQuantite = /^[1-9][0-9]*$/;
+    const regexQuantite = /^\d+$/;
     const regexPrix = /^[0-9]+(\.[0-9]{1,2})?$/;
-    const regexUrl = /^https?:\/\/.+\.(jpg|jpeg|png|webp)$/i;
+    const regexUrl = /^https?:\/\/.+$/;
     if (
         !regexNom.test(nom.value.trim()) ||
         !regexScientifique.test(nomScientifique.value.trim()) ||
@@ -193,18 +193,23 @@ function addPlant() {
 }
 
 function filtres() {
-    let recherche = document.getElementById("search").value.toLowerCase();
-    let categorie = document.getElementById("categorie-filtre").value;
+    let recherche = document.getElementById("search");
+    let categorie = document.getElementById("categorie-filtre");
     let tri = document.getElementById("tri").value;
 
     let resultat = data.filter(plante => {
-        return plante.name.toLowerCase().includes(recherche) || plante.scientificName.toLowerCase().includes(recherche);
+        let searchFiltre = plante.name.toLowerCase().includes(recherche.value.toLowerCase()) || plante.scientificName.toLowerCase().includes(recherche.value.toLowerCase());
+        let CategorieFiltre = categorie.value === "" || plante.category === categorie.value ;
+        return searchFiltre && CategorieFiltre;
     });
+  
+
     afficherData(resultat);
+    
 
 }
 document.getElementById("search").addEventListener("input", filtres);
-
+document.getElementById("categorie-filtre").addEventListener("change", filtres);
 btnSave.addEventListener('click', addPlant);
 display();
 getCategory();
