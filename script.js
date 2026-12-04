@@ -2,6 +2,14 @@
 
 const cartes = document.getElementById("cartes");
 const btnSave = document.querySelector('.btn-save')
+const nom = document.getElementById('nom');
+const nomScientifique = document.getElementById('nom-scientifique');
+const categorieForm = document.getElementById('categorie-dialog');
+const exposition = document.getElementById('exposition');
+const quantite = document.getElementById('quantite');
+const price = document.getElementById('price');
+const url = document.getElementById('url');
+const irrigation = document.getElementById('irrigation');
 
 async function getData() {
     try {
@@ -43,6 +51,7 @@ function afficherData(data) {
                 </div>`
     });
     supprimerPlante();
+    // modifierPlant();
 }
 let data = [];
 async function display() {
@@ -105,45 +114,7 @@ function getWatering() {
     })
 }
 
-function supprimerPlante() {
-    const btnDelete = document.querySelectorAll('.btn-delete');
-    btnDelete.forEach((btn) => {
-        btn.addEventListener('click', function (e) {
-            if (confirm("vous voulez vraiment supprimer ?")) {
-                let idCart = e.currentTarget.dataset.id;
-                data = data.filter(function (carte) {
-                    return carte.id != idCart;
-                });
-                localStorage.setItem("plants", JSON.stringify(data));
-                afficherData(data);
-            }
-        })
-    })
-}
-
-function calculeKPI() {
-    const references = document.getElementById('références');
-    const stockTotal = document.getElementById('stock-total');
-    const totalInventaire = document.getElementById('total-inventaire');
-    let ref = data.filter((plant) => plant.quantity > 0);
-    references.textContent = ref.length;
-
-    let total = data.reduce((acc, plant) => acc + plant.quantity, 0)
-    stockTotal.textContent = total;
-
-    let prix = data.reduce((acc, plant) => acc + (plant.price * plant.quantity), 0);
-
-    totalInventaire.textContent = `${prix} DH`;
-}
 function addPlant() {
-    const nom = document.getElementById('nom');
-    const nomScientifique = document.getElementById('nom-scientifique');
-    const categorie = document.getElementById('categorie-dialog');
-    const exposition = document.getElementById('exposition');
-    const quantite = document.getElementById('quantite');
-    const price = document.getElementById('price');
-    const url = document.getElementById('url');
-    const irrigation = document.getElementById('irrigation');
 
     const regexNom = /^[a-zA-Z ]{3,}$/;
     const regexScientifique = /^[a-zA-Z ]{3,}$/;
@@ -165,7 +136,7 @@ function addPlant() {
         id: Date.now(),
         name: nom.value.trim(),
         scientificName: nomScientifique.value.trim(),
-        category: categorie.value,
+        category: categorieForm.value,
         exposition: exposition.value,
         quantity: Number(quantite.value.trim()),
         price: Number(price.value.trim()),
@@ -191,6 +162,76 @@ function addPlant() {
     url.value = "";
     document.getElementById('ajouterPlante').close()
 }
+function supprimerPlante() {
+    const btnDelete = document.querySelectorAll('.btn-delete');
+    btnDelete.forEach((btn) => {
+        btn.addEventListener('click', function (e) {
+            if (confirm("vous voulez vraiment supprimer ?")) {
+                let idCart = e.currentTarget.dataset.id;
+                data = data.filter(function (carte) {
+                    return carte.id != idCart;
+                });
+                localStorage.setItem("plants", JSON.stringify(data));
+                afficherData(data);
+            }
+        })
+    })
+}
+
+function modifierPlant() {
+    const dialog = document.querySelector('#ajouterPlante');
+    const btnModify = document.querySelector('.btn-modify');
+    let update;
+
+    cartes.addEventListener('click', function (e) {
+        let btn = e.target.closest('.btn-update');
+        if (!btn) return;
+
+        let idCart = btn.dataset.id;
+        update = data.find((plant) => plant.id == idCart);
+
+        dialog.showModal();
+        nom.value = update.name;
+        nomScientifique.value = update.scientificName;
+        categorieForm.value = update.category;
+        exposition.value = update.exposition;
+        quantite.value = update.quantity;
+        price.value = update.price;
+        url.value = update.image;
+        irrigation.value = update.watering;
+    });
+    btnModify.addEventListener('click', function () {
+        update.name = nom.value;
+        update.scientificName = nomScientifique.value;
+        update.category = categorieForm.value;
+        update.exposition = exposition.value;
+        update.quantity = Number(quantite.value);
+        update.price = Number(price.value);
+        update.image = url.value;
+        update.watering = irrigation.value;
+
+        localStorage.setItem("plants", JSON.stringify(data));
+        dialog.close();
+        afficherData(data);
+        calculeKPI();
+    });
+
+}
+
+function calculeKPI() {
+    const references = document.getElementById('références');
+    const stockTotal = document.getElementById('stock-total');
+    const totalInventaire = document.getElementById('total-inventaire');
+    let ref = data.filter((plant) => plant.quantity > 0);
+    references.textContent = ref.length;
+
+    let total = data.reduce((acc, plant) => acc + plant.quantity, 0)
+    stockTotal.textContent = total;
+
+    let prix = data.reduce((acc, plant) => acc + (plant.price * plant.quantity), 0);
+
+    totalInventaire.textContent = `${prix} DH`;
+}
 
 function filtres() {
     let recherche = document.getElementById("search");
@@ -205,17 +246,17 @@ function filtres() {
     if (tri.value == "az") {
         resultat.sort((a, b) => a.name.localeCompare(b.name))
     }
-    else if(tri.value == "za"){
+    else if (tri.value == "za") {
         resultat.sort((a, b) => b.name.localeCompare(a.name))
     }
-    else if(tri.value == "prix-croissant"){
-        resultat.sort((a,b) => a.price - b.price)
+    else if (tri.value == "prix-croissant") {
+        resultat.sort((a, b) => a.price - b.price)
     }
-    else if(tri.value == "prix-desc"){
-        resultat.sort((a,b) => b.price - a.price)
+    else if (tri.value == "prix-desc") {
+        resultat.sort((a, b) => b.price - a.price)
     }
-    else if(tri.value == "stock"){
-        resultat.sort((a,b)=> a.quantity - b.quantity);
+    else if (tri.value == "stock") {
+        resultat.sort((a, b) => a.quantity - b.quantity);
     }
     afficherData(resultat);
 
@@ -229,3 +270,4 @@ display();
 getCategory();
 getExposition();
 getWatering();
+modifierPlant()
