@@ -1,11 +1,261 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+        integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>FloraDesk - Dashboard</title>
 </head>
+
 <body>
-    
+    <aside>
+        <div class="logo"><i class="fa-solid fa-leaf"></i>Flora<span>Desk.</span></div>
+        <p>ESPACE DE GESTION</p>
+        <nav>
+            <a href="#dashboard" class="select"><i class="fa-solid fa-grip"></i>Tableau de bord</a>
+            <a href="#inventaire"><i class="fa-brands fa-pagelines"></i>Inventaire</a>
+            <a href="#meteo"><i class="fa-solid fa-cloud-sun-rain"></i>Météo</a>
+        </nav>
+    </aside>
+    <main>
+        <header id="dashboard">
+            <div>
+                <h2>Tableau de bord</h2>
+                <small style="padding: 25px;">Mon escpace / Tableau de bord</small>
+            </div>
+        </header>
+        <nav class="nav-mobile">
+            <a href="#dashboard" class="select">
+                <i class="fa-solid fa-house"></i>
+            </a>
+            <a href="#inventaire">
+                <i class="fa-solid fa-leaf"></i>
+            </a>
+            <a href="#meteo">
+                <i class="fa-solid fa-cloud-sun-rain"></i>
+            </a>
+        </nav>
+        <article class="hero">
+            <h2>Votre pépinière, en un coup d'œil</h2>
+            <h3>Bonjour, bienvenue sur FloraDesk </h3>
+            <h4>Gérez votre pépinière intelligemment.</h4>
+        </article>
+        <article class="introduction">
+                <h2>Faites grandir vos plantes.
+                    Nous veillons sur le reste.
+                </h2>
+                <h3>Un inventaire bien organisé, pour une pépinière qui s'épanouit.</h3>
+                <a href="#inventaire">Explorer mon inventaire <i class="fa-solid fa-arrow-right-long"></i></a>
+        </article>
+        <article class="KPI">
+            <div>
+                <p>Références de plantes</p>
+                <h2 id="références"></h2>
+                <p>variétés dans votre pépinière</p>
+            </div>
+            <div>
+                <p>Stock total</p>
+                <h2 id="stock-total"></h2>
+                <p>plantes prêtes à s'épanouir</p>
+            </div>
+            <div>
+                <p>Valeur de l'inventaire</p>
+                <h2 id="total-inventaire"></h2>
+                <p>valeur totale de votre stock</p>
+            </div>
+        </article>
+        <section id="meteo">
+            <header>
+                <div>
+                    <h2>Météo</h2>
+                    <small style="padding: 25px;">Mon espace / Météo</small>
+                </div>
+            </header>
+            <div class="meteo-card">
+                <h3>La météo de votre pépinière</h3>
+                    <select class="meteo-search" id="villeMeteo">
+                        <option value="">Choisir une ville</option>
+                        <option value="Agadir">Agadir</option>
+                        <option value="Safi">Safi</option>
+                        <option value="Marrakech">Marrakech</option>
+                        <option value="Nador">Nador</option>
+                        <option value="Fes">Fes</option>
+                        <option value="Tanger">Tanger</option>
+                        <option value="Errachidia">Errachidia</option>
+                        <option value="Mohammedia">Mohemmadia</option>
+                        <option value="El Jadida">Jdida</option>
+                        <option value="Ifran">Ifran</option>
+                        <option value="Goulmima">Goulmima</option>
+                        <option value="Dakhla">Dakhla</option>
+                        <option value="Taza">Taza</option>
+                    </select>
+                <div class="meteo-main">
+                    <div>
+                        <div class="ville" id="nomVille">, Maroc</div>
+                        <div class="temp" id="tempValeur">0<sup>°C</sup></div>
+                        <div class="etat" id="etatCiel">...</div>
+                    </div>
+                    <i class="fa-solid fa-sun"></i>
+                </div>
+                <div class="meteo-infos">
+                    <div class="item">
+                        <i class="fa-solid fa-wind"></i>
+                        <div>
+                            <small>Vent</small>
+                            <b id="vent">0 km/h</b>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <i class="fa-solid fa-droplet"></i>
+                        <div>
+                            <small>Précipitations</small>
+                            <b id="precipitation">0 mm</b>
+                        </div>
+                    </div>
+                </div>
+                <div class="conseil">
+                    <i class="fa-solid fa-seedling"></i>
+                    <div>
+                        <b>Conseil d'arrosage</b>
+                        <p id="conseil-message">....</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="inventaire">
+            <header>
+                <div>
+                    <h2>Inventaire</h2>
+                    <small style="padding: 25px;">Mon espace / Inventaire</small>
+                </div>
+            </header>
+            <div class="top">
+                <div>
+                    <h3>Gestion de l'inventaire</h3>
+                    <p>Consultez et gérez toutes vos plantes.</p>
+                </div>
+                <button id="add">+ Ajouter une plante</button>
+            </div>
+            <div class="filtres">
+                <input id="search" type="search" placeholder="Rechercher une plante...">
+                <select id="categorie-filtre">
+                    <!-- <option>Toutes les catégories</option> -->
+                </select>
+                <select id="tri">
+                    <option value="recent">Plus récentes</option>
+                    <option value="az">Nom A-Z</option>
+                    <option value="za">Nom Z-A</option>
+                    <option value="prix-croissant">Prix croissant</option>
+                    <option value="prix-desc">Prix décroissant</option>
+                    <option value="stock">Quantité en stock</option>
+                </select>
+            </div>
+            <div id="cartes">
+                <!-- <div class="carte">
+                    <img src="https://images.unsplash.com/photo-1591857177580-dc82b9ac4e1e" alt="Grenadier">
+                    <div class="carte-body">
+                        <span class="category">Succulente</span>
+                        <h3>Grenadier</h3>
+                        <p>Aloe barbadensis</p>
+                        <div class="exposition"><span><i class="fa-regular fa-sun"></i> Soleil</span><span>55 en
+                                stock</span></div>
+                        <div class="prix-ligne">
+                            <div class="prix">14 DH</div>
+                            <div class="actions"><button class="btn-update"><i
+                                        class="fa-solid fa-pen"></i></button><button class="btn-delete"><i
+                                        class="fa-solid fa-trash-can"></i></button></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="carte">
+                <div class="carte">
+                    <img src="https://images.unsplash.com/photo-1509423350716-97f9360b4e09?w=600&q=80" alt="Grenadier">
+                    <div class="carte-body">
+                        <span class="category">Succulente</span>
+                        <h3>Grenadier</h3>
+                        <p>Aloe barbadensis</p>
+                        <div class="exposition"><span><i class="fa-regular fa-sun"></i> Soleil</span><span>55 en
+                                stock</span></div>
+                        <div class="prix-ligne">
+                            <div class="prix">14 DH</div>
+                            <div class="actions"><button class="btn-update"><i
+                                        class="fa-solid fa-pen"></i></button><button class="btn-delete"><i
+                                        class="fa-solid fa-trash-can"></i></button></div>
+                        </div>
+                    </div>
+                </div>-->
+            </div>
+        </section>
+        <dialog id="ajouterPlante">
+            <div class="dialog-header">
+                <h2>Ajouter une plante</h2>
+                <button class="btn-close" onclick="document.getElementById('ajouterPlante').close()">✕</button>
+            </div>
+            <form>
+                <div class="row">
+                    <div class="ligne">
+                        <label>Nom commun *</label>
+                        <input type="text" id="nom">
+                    </div>
+                    <div class="ligne">
+                        <label>Nom scientifique *</label>
+                        <input type="text" id="nom-scientifique">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="ligne">
+                        <label>Catégorie *</label>
+                        <select id="categorie-dialog">
+                            <!-- <option>Aromatique</option> -->
+                        </select>
+                    </div>
+                    <div class="ligne">
+                        <label>Exposition *</label>
+                        <select id="exposition">
+                            <!--  <option>Soleil</option> -->
+                        </select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="ligne">
+                        <label>Quantité en stock *</label>
+                        <input type="number" min="0" placeholder="0" id="quantite">
+                    </div>
+                    <div class="ligne">
+                        <label>Prix unitaire (DH) *</label>
+                        <input type="number" min="0"  placeholder="0.00" id="price">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="ligne" style="margin-bottom:20px">
+                        <label>Image URL (facultatif)</label>
+                        <input type="text" placeholder="https://..." id="url">
+                    </div>
+                    <div class="ligne">
+                        <label>Irrigation *</label>
+                        <select id="irrigation">
+                            <!-- <option>Modéré</option> -->
+                        </select>
+                    </div>
+                </div>
+                <p class="note">* Champs obligatoires. Données enregistrées sur cet appareil.</p>
+                <div class="dialog-footer">
+                    <button type="button" class="btn-annuler"
+                        onclick="document.getElementById('ajouterPlante').close()">Annuler</button>
+                    <button type="submit" class="btn-save" >Enregistrer la plante</button>
+                    <button type="button" class="btn-modify">Modifier</button>
+                </div>
+            </form>
+        </dialog>
+        <footer>
+            <p>© 2026 FloraDesk. Cultivons l'avenir, ensemble.</p>
+            <p><i class="fa-solid fa-leaf"></i>Pensé pour les pépiniéristes.</p>
+        </footer>
+    </main>
 </body>
+<script src="script.js"></script>
 </html>
