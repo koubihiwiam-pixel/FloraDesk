@@ -77,15 +77,27 @@
             </header>
             <div class="meteo-card">
                 <h3>La météo de votre pépinière</h3>
-                <div class="meteo-search">
-                    <input type="text" value="Agadir" placeholder="Agadir">
-                    <button><i class="fa-brands fa-sistrix"></i></button>
-                </div>
+                    <select class="meteo-search" id="villeMeteo">
+                        <option value="">Choisir une ville</option>
+                        <option value="Agadir">Agadir</option>
+                        <option value="Safi">Safi</option>
+                        <option value="Marrakech">Marrakech</option>
+                        <option value="Nador">Nador</option>
+                        <option value="Fes">Fes</option>
+                        <option value="Tanger">Tanger</option>
+                        <option value="Errachidia">Errachidia</option>
+                        <option value="Mohammedia">Mohemmadia</option>
+                        <option value="El Jadida">Jdida</option>
+                        <option value="Ifran">Ifran</option>
+                        <option value="Goulmima">Goulmima</option>
+                        <option value="Dakhla">Dakhla</option>
+                        <option value="Taza">Taza</option>
+                    </select>
                 <div class="meteo-main">
                     <div>
-                        <div class="ville">Agadir, Maroc</div>
-                        <div class="temp">28<sup>°C</sup></div>
-                        <div class="etat">Ensoleillé</div>
+                        <div class="ville" id="nomVille">, Maroc</div>
+                        <div class="temp" id="tempValeur">0<sup>°C</sup></div>
+                        <div class="etat" id="etatCiel">...</div>
                     </div>
                     <i class="fa-solid fa-sun"></i>
                 </div>
@@ -94,14 +106,14 @@
                         <i class="fa-solid fa-wind"></i>
                         <div>
                             <small>Vent</small>
-                            <b>12 km/h</b>
+                            <b id="vent">0 km/h</b>
                         </div>
                     </div>
                     <div class="item">
                         <i class="fa-solid fa-droplet"></i>
                         <div>
                             <small>Précipitations</small>
-                            <b>0 mm</b>
+                            <b id="precipitation">0 mm</b>
                         </div>
                     </div>
                 </div>
@@ -109,10 +121,9 @@
                     <i class="fa-solid fa-seedling"></i>
                     <div>
                         <b>Conseil d'arrosage</b>
-                        <p id="conseil-message">Forte chaleur : surveiller l'hydratation des plantes.</p>
+                        <p id="conseil-message">....</p>
                     </div>
                 </div>
-                <p class="demo">Données de démonstration · Pas de météo en temps réel</p>
             </div>
         </section>
         <section id="inventaire">
