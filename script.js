@@ -295,11 +295,11 @@ async function getCordonneeVille(ville) {
 
     let latitude = data.results[0].latitude;
     let longitude = data.results[0].longitude;
-    
+
     return { latitude, longitude };
 }
 
-async function fetchMeteo(latitude,longitude){
+async function fetchMeteo(latitude, longitude) {
     let resMeteo = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=precipitation,temperature_2m,weather_code,wind_speed_10m`);
     let dataMeteo = await resMeteo.json();
     if (!resMeteo.ok) {
@@ -317,9 +317,14 @@ async function afficherMeteo(ville) {
             coordonnees.latitude,
             coordonnees.longitude
         );
-        
+
 
         let current = meteo.current;
+        let infos = getInfosMeteo(current.weather_code);
+
+        document.getElementById("etatCiel").textContent = infos.etat;
+
+        document.getElementById("conseil-message").textContent = infos.conseil;
         document.getElementById("nomVille").textContent = ville + ", Maroc";
 
         document.getElementById("tempValeur").innerHTML =
@@ -336,7 +341,45 @@ async function afficherMeteo(ville) {
         alert("Impossible de récupérer la météo de cette ville.");
     }
 }
+function getInfosMeteo(code) {
 
+    let etat, conseil;
+
+    if (code === 0) {
+        etat = "Ensoleillé";
+        conseil = "Temps ensoleillé : surveiller l'humidité du sol.";
+
+    } else if (code <= 3) {
+        etat = "Nuageux";
+        conseil = "Maintenir un arrosage adapté aux besoins des plantes.";
+
+    } else if ([45, 48].includes(code)) {
+        etat = "Brouillard";
+        conseil = "Vérifier l'humidité du sol avant d'arroser.";
+
+    } else if ([51, 53, 55, 56, 57].includes(code)) {
+        etat = "Bruine";
+        conseil = "Réduire l'arrosage et surveiller le sol.";
+
+    } else if ([61, 63, 65, 66, 67, 80, 81, 82].includes(code)) {
+        etat = "Pluie";
+        conseil = "Réduire ou suspendre l'arrosage.";
+
+    } else if ([71, 73, 75, 77, 85, 86].includes(code)) {
+        etat = "Neige";
+        conseil = "Protéger les plantes sensibles au froid.";
+
+    } else if ([95, 96, 99].includes(code)) {
+        etat = "Orage";
+        conseil = "Suspendre l'arrosage et vérifier le drainage.";
+
+    } else {
+        etat = "Conditions inconnues";
+        conseil = "Surveiller l'humidité du sol.";
+    }
+
+    return { etat, conseil };
+}
 
 
 
